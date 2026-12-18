@@ -1,0 +1,17 @@
+[package]
+name = "dispatchv2"
+version = "2.0.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+codegen-units = 1
+strip = "symbols"
+
+[dependencies]
+tokio = { version = "1", features = ["macros","net","rt-multi-thread","io-util","sync","time"] }
+socksv5 = { version = "0.3", features = ["tokio"], default-features = false }
+network-interface = "2"
+async-trait = "0.1"
+eyre = "0.6"
+windows-sys = { version = "0.59", features = ["Win32_NetworkManagement_IpHelper","Win32_NetworkManagement_Ndis","Win32_Networking_WinSock"] }
